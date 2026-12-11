@@ -1,0 +1,18 @@
+[Unit]
+Description=The_Matrix_IPC_Lab
+After=producer.servie
+Requires=producer.service
+[Service]
+Type=simple
+ExecStart=/home/grafana/Desktop/The_Matrix_IPC_Lab/scripts/consumer.sh sock
+User=grafana
+Group=grafana
+Restart=always
+RestartSec=3
+StandartOutput=journal
+StandartError=journal
+MemoryMax=512M
+CPUQuota=50%
+OOMScoreAdjust=-1000
+[Install]
+WantedBy=multi-yser.target
